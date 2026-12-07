@@ -1,0 +1,151 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 200],
+      "size": [315, 314],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ],
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["example.png", "image"]
+    },
+    {
+      "id": 2,
+      "type": "BEN3ModelLoader",
+      "pos": [40, 600],
+      "size": [315, 200],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "ben3_model", "type": "BEN3_MODEL", "links": [2], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "BEN3ModelLoader"},
+      "widgets_values": ["fp16", 1024, "auto", true, "ben3.pth"]
+    },
+    {
+      "id": 3,
+      "type": "BEN3RemoveBackground",
+      "pos": [420, 280],
+      "size": [315, 150],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {"name": "ben3_model", "type": "BEN3_MODEL", "link": 2},
+        {"name": "image", "type": "IMAGE", "link": 1}
+      ],
+      "outputs": [
+        {"name": "foreground", "type": "IMAGE", "links": [3], "slot_index": 0},
+        {"name": "mask", "type": "MASK", "links": [5, 7], "slot_index": 1}
+      ],
+      "properties": {"Node name for S&R": "BEN3RemoveBackground"},
+      "widgets_values": [1]
+    },
+    {
+      "id": 4,
+      "type": "EmptyImage",
+      "pos": [420, 560],
+      "size": [315, 178],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [4], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "EmptyImage"},
+      "widgets_values": [768, 768, 1, 16777215]
+    },
+    {
+      "id": 5,
+      "type": "ImageCompositeMasked",
+      "pos": [790, 340],
+      "size": [315, 170],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 4},
+        {"name": "source", "type": "IMAGE", "link": 3},
+        {"name": "mask", "type": "MASK", "link": 5}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "widgets_values": [0, 0, false]
+    },
+    {
+      "id": 6,
+      "type": "SaveImage",
+      "pos": [1160, 340],
+      "size": [315, 270],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 6}
+      ],
+      "outputs": [],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "widgets_values": ["BEN3_cutout"]
+    },
+    {
+      "id": 7,
+      "type": "MaskToImage",
+      "pos": [790, 620],
+      "size": [210, 60],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {"name": "mask", "type": "MASK", "link": 7}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "MaskToImage"},
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "PreviewImage",
+      "pos": [1160, 660],
+      "size": [315, 270],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 8}
+      ],
+      "outputs": [],
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 1, "IMAGE"],
+    [2, 2, 0, 3, 0, "BEN3_MODEL"],
+    [3, 3, 0, 5, 1, "IMAGE"],
+    [4, 4, 0, 5, 0, "IMAGE"],
+    [5, 3, 1, 5, 2, "MASK"],
+    [6, 5, 0, 6, 0, "IMAGE"],
+    [7, 3, 1, 7, 0, "MASK"],
+    [8, 7, 0, 8, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

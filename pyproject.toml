@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-ben3"
+description = "ComfyUI nodes for BEN3 (Background Erase Network) by PramaLLC — high-quality image & video background removal with DINOv3 multi-hypothesis segmentation."
+version = "1.0.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "transformers>=4.56.0",
+    "huggingface_hub>=0.24.2",
+    "opencv-python>=4.8",
+]
+
+[project.urls]
+Repository = "https://github.com/benjiyaya/ComfyUI-BEN3"
+Model = "https://huggingface.co/PramaLLC/BEN3"
+Paper = "https://arxiv.org/abs/2611.38399"
+
+[tool.comfy]
+DisplayName = "ComfyUI-BEN3"
